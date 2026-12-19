@@ -1,0 +1,16 @@
+<Project>
+    <Import Project="$(MSBuildThisFileDirectory)Directory.Build.local.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')"/>
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <Company>Minecraft4OSU Team</Company>
+        <Authors>Minecraft4OSU Team</Authors>
+        <Copyright>Copyright (c) 2026 Minecraft4OSU</Copyright>
+        <OsuGameVersion Condition="'$(OsuGameVersion)' == ''">2026.1204.0</OsuGameVersion>
+        <OsuFrameworkVersion Condition="'$(OsuFrameworkVersion)' == ''">2026.1203.0</OsuFrameworkVersion>
+        <UseLocalOsu Condition="'$(UseLocalOsu)' == ''">false</UseLocalOsu>
+    </PropertyGroup>
+</Project>

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup Label="Project">
+        <TargetFramework>net10.0</TargetFramework>
+        <AssemblyTitle>osu.Game.Rulesets.Minecraft</AssemblyTitle>
+        <OutputType>Library</OutputType>
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <RootNamespace>osu.Game.Rulesets.Minecraft</RootNamespace>
+        <AssemblyName>osu.Game.Rulesets.Minecraft</AssemblyName>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Lib.Harmony" Version="2.4.3" PrivateAssets="all" GeneratePathProperty="true"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Resources\**"/>
+        <EmbeddedResource Include="$(PkgLib_Harmony)\lib\net10.0\0Harmony.dll" LogicalName="osu.Game.Rulesets.Minecraft.Resources.0Harmony.dll"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\Minecraft4OSU.Core\**\*.cs" Exclude="..\Minecraft4OSU.Core\obj\**;..\Minecraft4OSU.Core\bin\**" Link="Core\%(RecursiveDir)%(Filename)%(Extension)"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalOsu)' == 'true' And Exists('$(LocalOsuGameProject)')">
+        <ProjectReference Include="$(LocalOsuGameProject)"/>
+    </ItemGroup>
+    <ItemGroup Condition="'$(UseLocalOsu)' != 'true' Or !Exists('$(LocalOsuGameProject)')">
+        <PackageReference Include="ppy.osu.Game" Version="$(OsuGameVersion)"/>
+    </ItemGroup>
+
+    <Target Name="CopyRulesetToDev" AfterTargets="Build" Condition="'$(LocalRulesetsDeployDir)' != '' And Exists('$(LocalRulesetsDeployDir)')">
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(LocalRulesetsDeployDir)" SkipUnchangedFiles="true" ContinueOnError="true"/>
+    </Target>
+
+    <!-- 屏蔽 ImageSharp 4.x 在 Release 构建时的开源证书强制校验 -->
+    <Target Name="SixLabors_ValidateLicense" BeforeTargets="CoreCompile"/>
+</Project>

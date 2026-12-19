@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>Minecraft4OSU.Core</RootNamespace>
+        <AssemblyName>Minecraft4OSU.Core</AssemblyName>
+        <OutputType>Library</OutputType>
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(UseLocalOsu)' == 'true' And Exists('$(LocalOsuFrameworkProject)')">
+        <ProjectReference Include="$(LocalOsuFrameworkProject)"/>
+    </ItemGroup>
+    <ItemGroup Condition="'$(UseLocalOsu)' != 'true' Or !Exists('$(LocalOsuFrameworkProject)')">
+        <PackageReference Include="ppy.osu.Framework" Version="$(OsuFrameworkVersion)"/>
+    </ItemGroup>
+</Project>

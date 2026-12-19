@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Minecraft4OSU.Core/Minecraft4OSU.Core.csproj" />
+    <Project Path="src/Minecraft4OSU.Host/Minecraft4OSU.Host.csproj" />
+    <Project Path="src/osu.Game.Rulesets.Minecraft/osu.Game.Rulesets.Minecraft.csproj" />
+  </Folder>
+</Solution>

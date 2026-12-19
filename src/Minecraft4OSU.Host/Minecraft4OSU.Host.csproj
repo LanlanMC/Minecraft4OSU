@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <OutputType>WinExe</OutputType>
+        <CetCompat>false</CetCompat>
+        <RootNamespace>Minecraft4OSU.Host</RootNamespace>
+        <AssemblyName>Minecraft4OSU.Host</AssemblyName>
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Minecraft4OSU.Core\Minecraft4OSU.Core.csproj"/>
+    </ItemGroup>
+</Project>

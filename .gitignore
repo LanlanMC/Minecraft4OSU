@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.log
+publish/
+Directory.Build.local.props
+build.local.bat
+.idea/
+*.DotSettings.user
+.vscode/
+*.pdb
